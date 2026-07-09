@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mijoz Paneli - Bozorchi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#10B981', secondary: '#047857', darkBg: '#05150C', darkCard: '#111827' } } } }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #05150C; color: #F9FAFB; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <!-- Mobile Header -->
+  <header class="bg-darkCard p-4 flex justify-between items-center border-b border-white/10 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">V</div>
+      <div>
+        <p class="text-sm text-gray-400">Xush kelibsiz,</p>
+        <p class="text-white font-bold" id="buyer-name">Xaridor</p>
+      </div>
+    </div>
+    <button onclick="logout()" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white">
+      <i class="fas fa-sign-out-alt"></i>
+    </button>
+  </header>
+
+  <main class="flex-1 p-4 pb-24 max-w-lg mx-auto w-full">
+    <!-- QR Card -->
+    <div class="bg-gradient-to-br from-primary to-secondary rounded-3xl p-6 shadow-xl shadow-primary/20 mb-6 flex flex-col items-center justify-center text-center">
+      <h3 class="text-white font-bold text-lg mb-2">Mening QR Kodim</h3>
+      <p class="text-white/80 text-sm mb-4">Do'konda skanerlash uchun ko'rsating</p>
+      <div class="bg-white p-4 rounded-2xl">
+        <!-- Mock QR -->
+        <i class="fas fa-qrcode text-6xl text-gray-900"></i>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-darkCard rounded-2xl p-4 border border-white/5">
+        <p class="text-xs text-gray-400 mb-1">Jami Qarzlarim</p>
+        <p class="text-xl font-bold text-red-400">0 uzs</p>
+      </div>
+      <div class="bg-darkCard rounded-2xl p-4 border border-white/5">
+        <p class="text-xs text-gray-400 mb-1">Bonus ballar</p>
+        <p class="text-xl font-bold text-accent">1,250</p>
+      </div>
+    </div>
+
+    <!-- Navigation List -->
+    <h3 class="text-white font-bold mb-3 px-2">Menyular</h3>
+    <div class="space-y-3">
+      <button onclick="window.location.href='buyer-history.html'" class="w-full bg-darkCard border border-white/5 rounded-2xl p-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center"><i class="fas fa-history"></i></div>
+          <p class="text-white font-medium text-left">Xaridlar tarixi</p>
+        </div>
+        <i class="fas fa-chevron-right text-gray-600"></i>
+      </button>
+      <button onclick="window.location.href='buyer-family.html'" class="w-full bg-darkCard border border-white/5 rounded-2xl p-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center"><i class="fas fa-users"></i></div>
+          <p class="text-white font-medium text-left">Oilaviy budjet</p>
+        </div>
+        <i class="fas fa-chevron-right text-gray-600"></i>
+      </button>
+      <button onclick="window.location.href='buyer-list.html'" class="w-full bg-darkCard border border-white/5 rounded-2xl p-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center"><i class="fas fa-list-check"></i></div>
+          <p class="text-white font-medium text-left">Xarid ro'yxati (Zametka)</p>
+        </div>
+        <i class="fas fa-chevron-right text-gray-600"></i>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if(!user.token) window.location.href = 'login.html';
+    if(user.firstName) document.getElementById('buyer-name').textContent = user.firstName;
+
+    const logout = () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

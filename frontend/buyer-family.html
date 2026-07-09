@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oilaviy Budjet - Bozorchi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#10B981', secondary: '#047857', darkBg: '#05150C', darkCard: '#111827' } } } }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #05150C; color: #F9FAFB; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <header class="bg-darkCard p-4 flex justify-between items-center border-b border-white/10 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="buyer-dashboard.html" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400"><i class="fas fa-arrow-left"></i></a>
+      <h1 class="text-white font-bold text-lg">Oilaviy Budjet</h1>
+    </div>
+    <button class="text-primary font-bold text-sm"><i class="fas fa-plus"></i></button>
+  </header>
+
+  <main class="flex-1 p-4 max-w-lg mx-auto w-full">
+    <!-- Balance -->
+    <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-6 shadow-xl shadow-blue-500/20 mb-6 text-center">
+      <p class="text-white/80 text-sm mb-1">Jami Oilaviy Xarajat</p>
+      <h3 class="text-white font-bold text-3xl">1,250,000 <span class="text-lg font-normal">uzs</span></h3>
+      <p class="text-blue-200 text-xs mt-2">Bu oy uchun belgilangan limit: 2,000,000 uzs</p>
+      
+      <!-- Progress Bar -->
+      <div class="w-full bg-black/30 rounded-full h-2 mt-4">
+        <div class="bg-white h-2 rounded-full" style="width: 62%"></div>
+      </div>
+    </div>
+
+    <!-- Members -->
+    <h3 class="text-white font-bold mb-4">Oila A'zolari</h3>
+    <div class="space-y-4">
+      <div class="bg-darkCard p-4 rounded-2xl border border-white/5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">O</div>
+          <div>
+            <p class="text-white font-bold text-sm">Ota</p>
+            <p class="text-xs text-gray-500">Mijoz ID: #1002</p>
+          </div>
+        </div>
+        <p class="text-white font-bold">800,000 uzs</p>
+      </div>
+
+      <div class="bg-darkCard p-4 rounded-2xl border border-white/5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold">O</div>
+          <div>
+            <p class="text-white font-bold text-sm">Ona</p>
+            <p class="text-xs text-gray-500">Mijoz ID: #1005</p>
+          </div>
+        </div>
+        <p class="text-white font-bold">450,000 uzs</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

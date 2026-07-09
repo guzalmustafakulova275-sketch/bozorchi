@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xarid Ro'yxati - Bozorchi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#10B981', secondary: '#047857', darkBg: '#05150C', darkCard: '#111827' } } } }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #05150C; color: #F9FAFB; }
+    .strike { text-decoration: line-through; color: #6B7280; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <header class="bg-darkCard p-4 flex justify-between items-center border-b border-white/10 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="buyer-dashboard.html" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400"><i class="fas fa-arrow-left"></i></a>
+      <h1 class="text-white font-bold text-lg">Zametka</h1>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 max-w-lg mx-auto w-full">
+    <form class="flex gap-2 mb-6" onsubmit="event.preventDefault(); alert('Qo\\'shildi');">
+      <input type="text" placeholder="Nima sotib olamiz?" required class="flex-1 bg-darkCard border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-primary">
+      <button class="bg-primary text-white px-4 rounded-xl shadow-md"><i class="fas fa-plus"></i></button>
+    </form>
+
+    <div class="space-y-3">
+      <label class="flex items-center gap-3 bg-darkCard p-4 rounded-xl border border-white/5 cursor-pointer">
+        <input type="checkbox" class="w-5 h-5 rounded accent-primary">
+        <span class="text-white font-medium">1 qop un</span>
+      </label>
+      <label class="flex items-center gap-3 bg-darkCard p-4 rounded-xl border border-white/5 cursor-pointer">
+        <input type="checkbox" class="w-5 h-5 rounded accent-primary">
+        <span class="text-white font-medium">5 litr yog' (Pistali)</span>
+      </label>
+      <label class="flex items-center gap-3 bg-darkCard p-4 rounded-xl border border-white/5 cursor-pointer opacity-60">
+        <input type="checkbox" checked class="w-5 h-5 rounded accent-primary">
+        <span class="text-white font-medium strike">Go'sht 2 kg</span>
+      </label>
+    </div>
+  </main>
+</body>
+</html>

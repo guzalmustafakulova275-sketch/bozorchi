@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xaridlar - Bozorchi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#10B981', secondary: '#047857', darkBg: '#05150C', darkCard: '#111827' } } } }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #05150C; color: #F9FAFB; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <header class="bg-darkCard p-4 flex justify-between items-center border-b border-white/10 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="buyer-dashboard.html" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400"><i class="fas fa-arrow-left"></i></a>
+      <h1 class="text-white font-bold text-lg">Xaridlar va Qarzlar</h1>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 max-w-lg mx-auto w-full">
+    <!-- Active Debt -->
+    <div class="bg-red-500/10 border border-red-500/20 rounded-2xl p-5 mb-6">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-red-400 font-bold">Faol Qarz</h3>
+        <span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs rounded-full font-bold">To'lanmagan</span>
+      </div>
+      <div class="flex justify-between items-end">
+        <div>
+          <p class="text-xs text-gray-400 mb-1">Do'kon: "Fayzli Market"</p>
+          <p class="text-2xl font-bold text-white">45,000 <span class="text-sm font-normal text-gray-500">uzs</span></p>
+        </div>
+        <button class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-xl shadow-md shadow-primary/30" onclick="alert('Click/Payme to\\'lovi jarayoni...')">
+          To'lash
+        </button>
+      </div>
+    </div>
+
+    <!-- History -->
+    <h3 class="text-white font-bold mb-4">Tarix</h3>
+    <div class="space-y-4">
+      <div class="bg-darkCard p-4 rounded-2xl border border-white/5">
+        <div class="flex justify-between items-center mb-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center"><i class="fas fa-check"></i></div>
+            <p class="text-white font-bold text-sm">Xarid Qilindi</p>
+          </div>
+          <p class="text-xs text-gray-500">Kecha</p>
+        </div>
+        <p class="text-gray-400 text-sm ml-10">Naqd pul orqali "Makro" dan</p>
+        <p class="text-white font-bold mt-2 ml-10">120,000 uzs</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

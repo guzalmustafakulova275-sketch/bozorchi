@@ -1,0 +1,93 @@
+const prisma = require('../config/db');
+const { createDebtSchema, payDebtSchema } = require('../validators/debtValidator');
+
+const createDebt = async (req, res, next) => {
+  try {
+    const { error } = createDebtSchema.validate(req.body);
+    if (error) return res.status(400).json({ success: false, message: error.details[0].message });
+
+    const shopId = req.user.shopId;
+    if (!shopId) return res.status(400).json({ success: false, message: 'User does not belong to any shop' });
+
+    const customer = await prisma.customer.findUnique({ where: { id: req.body.customerId } });
+    if (!customer || customer.shopId !== shopId) {
+      return res.status(404).json({ success: false, message: 'Customer not found in this shop' });
+    }
+
+    const debt = await prisma.debt.create({
+      data: {
+        ...req.body,
+        shopId
+      }
+    });
+
+    res.status(201).json({ success: true, data: debt });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getDebts = async (req, res, next) => {
+  try {
+    const shopId = req.user.shopId;
+    let query = { shopId };
+
+    if (req.query.status) query.status = req.query.status;
+
+    const debts = await prisma.debt.findMany({
+      where: query,
+      include: { customer: true, payments: true }
+    });
+
+    res.json({ success: true, count: debts.length, data: debts });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const payDebt = async (req, res, next) => {
+  try {
+    const { error } = payDebtSchema.validate(req.body);
+    if (error) return res.status(400).json({ success: false, message: error.details[0].message });
+
+    const debtId = parseInt(req.params.id);
+    const amountToPay = parseFloat(req.body.amount);
+    
+    let debt = await prisma.debt.findUnique({
+      where: { id: debtId },
+      include: { payments: true }
+    });
+
+    if (!debt || debt.shopId !== req.user.shopId) {
+      return res.status(404).json({ success: false, message: 'Debt not found' });
+    }
+
+    const totalPaid = debt.payments.reduce((acc, pay) => acc + parseFloat(pay.amount), 0);
+    const remaining = parseFloat(debt.amount) - totalPaid;
+
+    if (amountToPay > remaining) {
+      return res.status(400).json({ success: false, message: `Cannot pay more than remaining debt amount: ${remaining}` });
+    }
+
+    const debtPayment = await prisma.debtPayment.create({
+      data: {
+        debtId,
+        amount: amountToPay
+      }
+    });
+
+    const newTotalPaid = totalPaid + amountToPay;
+    const status = newTotalPaid >= parseFloat(debt.amount) ? 'PAID' : 'PARTIAL';
+
+    debt = await prisma.debt.update({
+      where: { id: debtId },
+      data: { status }
+    });
+
+    res.json({ success: true, data: { debt, payment: debtPayment } });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { createDebt, getDebts, payDebt };

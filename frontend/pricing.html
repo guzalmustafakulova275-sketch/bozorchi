@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narxlar - BOZORCHI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#10B981', secondary: '#047857', accent: '#A3E635', darkBg: '#05150C', darkCard: '#111827' }, fontFamily: { inter: ['Inter', 'sans-serif'] } } } }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero-bg { background: linear-gradient(180deg, #05150C 0%, #030A06 100%); }
+    .text-glow { text-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+  </style>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+  <!-- Navbar -->
+  <nav class="bg-white px-8 py-4 flex items-center justify-between z-50 relative border-b border-gray-100">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><i class="fas fa-shopping-bag text-white text-sm"></i></div>
+      <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">BOZORCHI</a>
+      <span class="ml-2 px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase">Pro</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
+      <a href="index.html" class="hover:text-gray-900 transition-colors">Bosh sahifa</a>
+      <a href="features.html" class="hover:text-gray-900 transition-colors">Xususiyatlar</a>
+      <a href="pricing.html" class="text-gray-900 font-bold">Narxlar</a>
+      <a href="contact.html" class="hover:text-gray-900 transition-colors">Bog'lanish</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="px-6 py-2.5 bg-primary hover:bg-secondary text-white text-sm font-bold rounded-full transition-all shadow-lg shadow-primary/30">TIZIMGA KIRISH</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 hero-bg pt-20 pb-20 px-4 flex justify-center">
+    <div class="max-w-4xl w-full">
+      <h1 class="text-center text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-4 text-white">Ta'riflar va Narxlar</h1>
+      <p class="text-center text-gray-400 text-lg mb-16 font-light">Biznesingiz hajmiga mos keluvchi eng yaxshi tanlovlar</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Basic -->
+        <div class="bg-darkCard/80 backdrop-blur-xl p-8 rounded-3xl border border-white/10 flex flex-col">
+          <h3 class="text-xl font-bold text-white mb-2">Boshlang'ich</h3>
+          <p class="text-gray-400 text-sm mb-6">Kichik do'konlar uchun qulay</p>
+          <div class="text-4xl font-bold text-white mb-6">150,000 <span class="text-lg text-gray-500 font-normal">uzs/oy</span></div>
+          <ul class="space-y-4 mb-8 flex-1">
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> 500 ta mahsulotgacha</li>
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> Oddiy hisobotlar</li>
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> Qarzlar daftari</li>
+          </ul>
+          <a href="contact.html" class="text-center w-full py-3 rounded-xl border border-white/20 text-white font-bold hover:bg-white/5 transition-colors">Tanlash</a>
+        </div>
+        
+        <!-- Pro -->
+        <div class="bg-gradient-to-b from-primary/20 to-darkCard/80 backdrop-blur-xl p-8 rounded-3xl border border-primary/50 flex flex-col relative transform scale-105 shadow-2xl shadow-primary/10">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-xs font-bold rounded-full">Eng ommabop</div>
+          <h3 class="text-xl font-bold text-white mb-2">Professional</h3>
+          <p class="text-primary-100 text-sm mb-6 opacity-80">Katta savdo nuqtalari uchun</p>
+          <div class="text-4xl font-bold text-white mb-6">290,000 <span class="text-lg text-gray-400 font-normal">uzs/oy</span></div>
+          <ul class="space-y-4 mb-8 flex-1">
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> Cheksiz mahsulotlar</li>
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> Murakkab analitika va AI hisobot</li>
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> Bir nechta xodim profili</li>
+            <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-primary mr-3"></i> 24/7 Qo'llab-quvvatlash</li>
+          </ul>
+          <a href="contact.html" class="text-center w-full py-3 rounded-xl bg-primary hover:bg-secondary text-white font-bold transition-colors shadow-lg shadow-primary/30">Tanlash</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="bg-primary py-8 w-full">
+    <div class="max-w-6xl mx-auto px-4 text-center text-white text-sm font-medium">© 2026 Bozorchi Platformasi. Barcha huquqlar himoyalangan.</div>
+  </div>
+</body>
+</html>

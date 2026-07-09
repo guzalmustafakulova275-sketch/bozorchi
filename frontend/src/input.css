@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-textMain font-sans;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-border/50 shadow-glass rounded-3xl transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply border-primary/30 shadow-premium -translate-y-1;
+  }
+
+  .glass-nav {
+    @apply bg-background/60 backdrop-blur-xl border-b border-white/5 transition-all duration-300;
+  }
+
+  .nav-item {
+    @apply flex items-center px-4 py-3 text-textMuted rounded-xl font-medium text-sm transition-all duration-200;
+  }
+  
+  .nav-item.active {
+    @apply bg-primary/10 text-primary border-r-4 border-primary;
+  }
+  
+  .nav-item:hover:not(.active) {
+    @apply bg-white/5 text-textMain;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, rgba(11,15,25,0) 70%);
+    z-index: -1; pointer-events: none;
+  }
+
+  .btn-primary {
+    @apply w-full bg-primary text-white font-bold rounded-xl py-3.5 hover:bg-primary/90 hover:scale-[1.02] transition-all duration-200 shadow-premium flex justify-center items-center;
+  }
+
+  .input-field {
+    @apply w-full bg-card border border-border rounded-xl pl-12 pr-4 py-3.5 text-textMain placeholder-textMuted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all;
+  }
+}
