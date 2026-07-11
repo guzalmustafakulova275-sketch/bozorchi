@@ -31,7 +31,7 @@ async function loadPayments() {
       <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
         <td class="py-4 px-2 text-gray-400 text-sm">${date}</td>
         <td class="py-4 px-2 text-white font-medium">To'lov qabul qilindi</td>
-        <td class="py-4 px-2 font-bold ${color}">${p.amount.toLocaleString()} uzs</td>
+        <td class="py-4 px-2 font-bold ${color}">${parseFloat(p.amount).toLocaleString()} uzs</td>
         <td class="py-4 px-2 text-gray-400 text-sm">${p.paymentType}</td>
       </tr>
     `}).join('');

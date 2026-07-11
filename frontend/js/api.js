@@ -19,3 +19,14 @@ const fetchAPI = async (endpoint, options = {}) => {
     return { ok: false, data: { message: 'Network Error' } };
   }
 };
+
+// Refreshes user profile from server so shopId is always up to date
+const refreshUserProfile = async () => {
+  if (!getToken()) return;
+  const { ok, data } = await fetchAPI('/auth/profile');
+  if (ok && data.success) {
+    const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+    const updatedUser = { ...currentUser, ...data.data, role: data.data.role?.name || currentUser.role };
+    localStorage.setItem('user', JSON.stringify(updatedUser));
+  }
+};

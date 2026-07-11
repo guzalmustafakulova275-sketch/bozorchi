@@ -64,24 +64,24 @@
     </div>
 
     <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-2">
-      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Asosiy</p>
-      <a href="dashboard.html" class="nav-item active flex items-center px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-layer-group w-5 mr-3"></i> Tahlil paneli</a>
-      <a href="products.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-box-open w-5 mr-3"></i> Mahsulotlar</a>
-      <a href="categories.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-tags w-5 mr-3"></i> Kategoriyalar</a>
-      <a href="debts.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-wallet w-5 mr-3"></i> Qarzlar</a>
-      <a href="customers.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-user-friends w-5 mr-3"></i> Mijozlar</a>
-      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Do'kon</p>
-      <a href="staff.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-user-tie w-5 mr-3"></i> Xodimlar</a>
-      <a href="blacklist.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-ban w-5 mr-3 text-red-400/80"></i> Qora ro'yxat</a>
-      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Hisobotlar</p>
-      <a href="payments.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-receipt w-5 mr-3"></i> To'lovlar</a>
-      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4">Sozlamalar</p>
-      <a href="settings.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-cog w-5 mr-3"></i> Tizim</a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2" data-i18n="main_menu">Asosiy</p>
+      <a href="dashboard.html" class="nav-item active flex items-center px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-layer-group w-5 mr-3"></i> <span data-i18n="dashboard">Tahlil paneli</span></a>
+      <a href="products.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-box-open w-5 mr-3"></i> <span data-i18n="products">Mahsulotlar</span></a>
+      <a href="categories.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-tags w-5 mr-3"></i> <span data-i18n="categories">Kategoriyalar</span></a>
+      <a href="debts.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-wallet w-5 mr-3"></i> <span data-i18n="debts">Qarzlar</span></a>
+      <a href="customers.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-user-friends w-5 mr-3"></i> <span data-i18n="customers">Mijozlar</span></a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4" data-i18n="shop_menu">Do'kon</p>
+      <a href="staff.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-user-tie w-5 mr-3"></i> <span data-i18n="staff">Xodimlar</span></a>
+      <a href="blacklist.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-ban w-5 mr-3 text-red-400/80"></i> <span data-i18n="blacklist">Qora ro'yxat</span></a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4" data-i18n="reports_menu">Hisobotlar</p>
+      <a href="payments.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-receipt w-5 mr-3"></i> <span data-i18n="payments">To'lovlar</span></a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4" data-i18n="settings_menu">Sozlamalar</p>
+      <a href="settings.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-cog w-5 mr-3"></i> <span data-i18n="system_settings">Tizim</span></a>
     </nav>
     
     <div class="p-4 border-t border-white/5">
       <button onclick="logout()" class="w-full flex items-center px-4 py-2 text-sm font-medium text-red-400 hover:bg-red-400/10 rounded-xl transition-colors">
-        <i class="fas fa-sign-out-alt w-5 mr-2"></i> Tizimdan chiqish
+        <i class="fas fa-sign-out-alt w-5 mr-2"></i> <span data-i18n="logout">Tizimdan chiqish</span>
       </button>
     </div>
   </aside>
@@ -91,8 +91,8 @@
     <!-- Header -->
     <header class="h-20 glass-card flex items-center justify-between px-8 sticky top-0 z-10">
       <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight">Xush kelibsiz</h1>
-        <p class="text-sm text-gray-400 font-medium">Barcha ko'rsatkichlar joyida</p>
+        <h1 class="text-2xl font-bold text-white tracking-tight" data-i18n="dash_title">Xush kelibsiz</h1>
+        <p class="text-sm text-gray-400 font-medium" data-i18n="dash_subtitle">Barcha ko'rsatkichlar joyida</p>
       </div>
       
       <div class="flex items-center gap-4">
@@ -117,7 +117,7 @@
           <div class="relative z-10">
             <div class="flex justify-between items-start mb-4">
               <div>
-                <p class="text-gray-400 font-medium text-sm mb-1">Jami Tushum</p>
+                <p class="text-gray-400 font-medium text-sm mb-1" data-i18n="total_sales">Jami Tushum</p>
                 <h3 class="text-3xl font-bold text-white tracking-tight"><span id="dash-revenue">0</span> <span class="text-lg text-gray-500 font-normal">uzs</span></h3>
               </div>
               <div class="h-10 w-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center text-lg">
@@ -136,7 +136,7 @@
           <div class="relative z-10">
             <div class="flex justify-between items-start mb-4">
               <div>
-                <p class="text-gray-400 font-medium text-sm mb-1">Berilgan Qarzlar</p>
+                <p class="text-gray-400 font-medium text-sm mb-1" data-i18n="total_debts">Berilgan Qarzlar</p>
                 <h3 class="text-3xl font-bold text-white tracking-tight"><span id="dash-debts">0</span> <span class="text-lg text-gray-500 font-normal">uzs</span></h3>
               </div>
               <div class="h-10 w-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-lg">
@@ -155,7 +155,7 @@
           <div class="relative z-10">
             <div class="flex justify-between items-start mb-4">
               <div>
-                <p class="text-gray-400 font-medium text-sm mb-1">Mijozlar bazasi</p>
+                <p class="text-gray-400 font-medium text-sm mb-1" data-i18n="active_customers">Mijozlar bazasi</p>
                 <h3 class="text-3xl font-bold text-white tracking-tight" id="dash-customers">0</h3>
               </div>
               <div class="h-10 w-10 rounded-xl bg-accent/20 text-accent flex items-center justify-center text-lg">
@@ -182,16 +182,17 @@
         </div>
 
         <div class="bg-darkCard rounded-2xl p-6 border border-white/5 micro-hover">
-          <h3 class="text-lg font-bold text-white mb-6">So'nggi Tranzaksiyalar</h3>
+          <h3 class="text-lg font-bold text-white mb-6" data-i18n="recent_sales">So'nggi Tranzaksiyalar</h3>
           <div class="space-y-5" id="dash-transactions">
             <!-- Dynamic data will be injected here -->
-            <p class="text-gray-500 text-sm">Yuklanmoqda...</p>
+            <p class="text-gray-500 text-sm" data-i18n="loading">Yuklanmoqda...</p>
           </div>
         </div>
       </div>
     </div>
   </main>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script src="js/dashboard.js"></script>
 </body>

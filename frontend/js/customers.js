@@ -57,8 +57,7 @@ document.getElementById('addCustomerForm')?.addEventListener('submit', async (e)
   const payload = {
     firstName: document.getElementById('cFirstName').value,
     lastName: document.getElementById('cLastName').value || undefined,
-    phone: document.getElementById('cPhone').value,
-    address: document.getElementById('cAddress').value || undefined
+    phone: document.getElementById('cPhone').value
   };
 
   const { ok, data } = await fetchAPI('/customers', {

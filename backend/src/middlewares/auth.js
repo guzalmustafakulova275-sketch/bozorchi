@@ -13,10 +13,26 @@ const protect = async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = await prisma.user.findUnique({ where: { id: decoded.id }, include: { role: true } });
-    if (!req.user) {
+    let user = await prisma.user.findUnique({ where: { id: decoded.id }, include: { role: true } });
+    if (!user) {
       return res.status(401).json({ success: false, message: 'User not found' });
     }
+
+    if (user.role.name === 'SHOP_OWNER' && !user.shopId) {
+      const shop = await prisma.shop.create({
+        data: {
+          name: `${user.firstName} do'koni`,
+          ownerId: user.id
+        }
+      });
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { shopId: shop.id },
+        include: { role: true }
+      });
+    }
+    
+    req.user = user;
     next();
   } catch (error) {
     return res.status(401).json({ success: false, message: 'Token failed' });

@@ -35,7 +35,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+<body class="min-h-screen flex items-center justify-center relative overflow-y-auto py-10">
   <div class="absolute w-96 h-96 bg-primary/20 rounded-full blur-[100px] top-10 left-10"></div>
   <div class="absolute w-96 h-96 bg-accent/10 rounded-full blur-[100px] bottom-10 right-10"></div>
 
@@ -44,15 +44,15 @@
       <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary/30">
         <i class="fas fa-shopping-bag text-white text-3xl"></i>
       </div>
-      <h2 class="text-3xl font-bold text-white mb-2">Xush kelibsiz</h2>
-      <p class="text-gray-400 font-medium">Bozorchi tizimiga kirish</p>
+      <h2 class="text-3xl font-bold text-white mb-2" data-i18n="login_title">Xush kelibsiz</h2>
+      <p class="text-gray-400 font-medium" data-i18n="login_subtitle">Bozorchi tizimiga kirish</p>
     </div>
 
     <form id="loginForm" class="space-y-6">
       <div id="errorBox" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-xl text-sm font-medium"></div>
       
       <div>
-        <label class="block text-sm font-medium text-gray-400 mb-2">Telefon raqam</label>
+        <label class="block text-sm font-medium text-gray-400 mb-2" data-i18n="phone_label">Telefon raqam</label>
         <div class="relative">
           <i class="fas fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
           <input type="text" id="phone" required class="w-full bg-black/30 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-gray-600" placeholder="+998901234567">
@@ -60,21 +60,25 @@
       </div>
       
       <div>
-        <label class="block text-sm font-medium text-gray-400 mb-2">Parol</label>
+        <label class="block text-sm font-medium text-gray-400 mb-2" data-i18n="password_label">Parol</label>
         <div class="relative">
           <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
           <input type="password" id="password" required class="w-full bg-black/30 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-gray-600" placeholder="••••••••">
         </div>
       </div>
 
-      <button type="submit" id="submitBtn" class="w-full bg-primary hover:bg-secondary text-white font-bold rounded-xl py-3.5 transition-all shadow-lg shadow-primary/25 mt-8">
+      <button type="submit" id="submitBtn" class="w-full bg-primary hover:bg-secondary text-white font-bold rounded-xl py-3.5 transition-all shadow-lg shadow-primary/25 mt-8" data-i18n="login_btn">
         Kirish
       </button>
+
+      <div class="text-center mt-4">
+        <a href="register.html" class="text-sm text-gray-400 hover:text-primary transition-colors" data-i18n="no_account">Akkauntingiz yo'qmi? Ro'yxatdan o'tish</a>
+      </div>
     </form>
 
     <!-- Credentials Helper -->
     <div class="mt-8 space-y-3">
-      <p class="text-center text-xs text-gray-600 uppercase tracking-widest font-semibold mb-3">Test Loginlar</p>
+      <p class="text-center text-xs text-gray-600 uppercase tracking-widest font-semibold mb-3" data-i18n="test_logins">Test Loginlar</p>
       <div class="grid grid-cols-3 gap-2">
         <button onclick="fillCreds('+998901234567','admin123')" class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 text-center transition-all group">
           <i class="fas fa-crown text-yellow-400 mb-1 block"></i>
@@ -83,12 +87,12 @@
         </button>
         <button onclick="fillCreds('+998901111111','seller123')" class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 text-center transition-all group">
           <i class="fas fa-store text-primary mb-1 block"></i>
-          <p class="text-xs font-bold text-white">Sotuvchi</p>
+          <p class="text-xs font-bold text-white" data-i18n="seller">Sotuvchi</p>
           <p class="text-[10px] text-gray-500">seller123</p>
         </button>
         <button onclick="fillCreds('+998902222222','buyer123')" class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 text-center transition-all group">
           <i class="fas fa-user text-blue-400 mb-1 block"></i>
-          <p class="text-xs font-bold text-white">Xaridor</p>
+          <p class="text-xs font-bold text-white" data-i18n="buyer">Xaridor</p>
           <p class="text-[10px] text-gray-500">buyer123</p>
         </button>
       </div>
@@ -102,6 +106,7 @@
     }
   </script>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script src="js/login.js"></script>
 </body>

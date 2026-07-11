@@ -36,7 +36,7 @@ async function loadDashboardData() {
     let debtTotal = 0;
     if (debtRes.ok && debtRes.data.success) {
       debtRes.data.data.forEach(d => {
-        if (d.status !== 'PAID') debtTotal += d.amount;
+        if (d.status !== 'PAID') debtTotal += parseFloat(d.amount);
       });
     }
     document.getElementById('dash-debts').textContent = formatMoney(debtTotal);
@@ -47,7 +47,7 @@ async function loadDashboardData() {
     
     if (payRes.ok && payRes.data.success) {
       const payments = payRes.data.data;
-      payments.forEach(p => revenueTotal += p.amount);
+      payments.forEach(p => revenueTotal += parseFloat(p.amount));
 
       const recent = payments.slice(0, 4); // Top 4
       if (recent.length === 0) {
@@ -64,7 +64,7 @@ async function loadDashboardData() {
                 <p class="text-xs text-gray-500 font-medium">${new Date(p.createdAt).toLocaleDateString()}</p>
               </div>
             </div>
-            <span class="text-sm font-bold text-primary">+${p.amount.toLocaleString()}</span>
+            <span class="text-sm font-bold text-primary">+${parseFloat(p.amount).toLocaleString()}</span>
           </div>
         `).join('');
       }
@@ -116,4 +116,7 @@ async function loadDashboardData() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadDashboardData);
+document.addEventListener('DOMContentLoaded', async () => {
+  await refreshUserProfile(); // Sync shopId from server
+  loadDashboardData();
+});

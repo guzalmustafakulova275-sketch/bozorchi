@@ -28,7 +28,7 @@ async function loadProducts() {
         <td class="py-4 px-2">
           <p class="font-bold text-gray-900">${p.name}</p>
         </td>
-        <td class="py-4 px-2 font-semibold text-gray-800">${p.price.toLocaleString()} uzs</td>
+        <td class="py-4 px-2 font-semibold text-gray-800">${parseFloat(p.price).toLocaleString()} uzs</td>
         <td class="py-4 px-2">
           <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-lg font-bold text-xs">${p.stock} ta</span>
         </td>
@@ -58,8 +58,8 @@ document.getElementById('addProductForm')?.addEventListener('submit', async (e) 
     price: Number(document.getElementById('pPrice').value),
     costPrice: Number(document.getElementById('pCostPrice').value || 0),
     stock: Number(document.getElementById('pStock').value),
-    barcode: document.getElementById('pBarcode').value || undefined,
-    categoryId: 1 // default placeholder
+    barcode: document.getElementById('pBarcode').value || undefined
+    // categoryId is intentionally omitted — backend auto-assigns default category
   };
 
   const { ok, data } = await fetchAPI('/products', {
@@ -80,4 +80,7 @@ document.getElementById('addProductForm')?.addEventListener('submit', async (e) 
   btn.innerHTML = 'Saqlash';
 });
 
-document.addEventListener('DOMContentLoaded', loadProducts);
+document.addEventListener('DOMContentLoaded', async () => {
+  await refreshUserProfile(); // Sync shopId from server
+  loadProducts();
+});

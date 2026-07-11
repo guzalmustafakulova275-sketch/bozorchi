@@ -6,17 +6,20 @@ const createCustomer = async (req, res, next) => {
     const { error } = createCustomerSchema.validate(req.body);
     if (error) return res.status(400).json({ success: false, message: error.details[0].message });
 
-    const shopId = req.user.shopId;
-    if (!shopId) return res.status(400).json({ success: false, message: 'User does not belong to any shop' });
+    let shopId = req.user.shopId;
+    if (!shopId) {
+      let shop = await prisma.shop.findFirst({ where: { ownerId: req.user.id } });
+      if (!shop) {
+        shop = await prisma.shop.create({ data: { name: `${req.user.firstName} do'koni`, ownerId: req.user.id } });
+        await prisma.user.update({ where: { id: req.user.id }, data: { shopId: shop.id } });
+      }
+      shopId = shop.id;
+    }
 
     const existingUser = await prisma.user.findUnique({ where: { phone: req.body.phone } });
 
     const customer = await prisma.customer.create({
-      data: {
-        ...req.body,
-        shopId,
-        userId: existingUser ? existingUser.id : null
-      }
+      data: { ...req.body, shopId, userId: existingUser ? existingUser.id : null }
     });
 
     res.status(201).json({ success: true, data: customer });

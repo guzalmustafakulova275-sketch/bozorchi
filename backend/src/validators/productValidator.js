@@ -6,7 +6,7 @@ const createProductSchema = Joi.object({
   description: Joi.string().optional().allow(null, ''),
   price: Joi.number().required(),
   costPrice: Joi.number().optional().allow(null),
-  categoryId: Joi.number().required(),
+  categoryId: Joi.number().optional().allow(null),
   stock: Joi.number().optional().allow(null)
 });
 
