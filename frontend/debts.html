@@ -10,6 +10,7 @@
   </script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #05150C; color: #F9FAFB; }
     .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
@@ -18,12 +19,34 @@
     .table-row { border-bottom: 1px solid rgba(255,255,255,0.05); }
     .table-row:hover { background: rgba(255,255,255,0.02); }
     select option { background: #111827; color: #F9FAFB; }
+
+    /* QR Modal styles */
+    #qrCodeCanvas { display: flex; justify-content: center; }
+    #qrCodeCanvas canvas, #qrCodeCanvas img { border-radius: 16px; border: 6px solid #10B981; box-shadow: 0 0 40px rgba(16,185,129,0.35); }
+    @keyframes qrPulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(16,185,129,0.35); }
+      50% { box-shadow: 0 0 70px rgba(16,185,129,0.65); }
+    }
+    #qrCodeCanvas canvas, #qrCodeCanvas img { animation: qrPulse 2.5s ease-in-out infinite; }
+    .qr-step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #10B981; color: #fff; font-size: 12px; font-weight: 700; margin-right: 8px; flex-shrink: 0;
+    }
+    .confirm-btn-glow {
+      box-shadow: 0 4px 24px rgba(16,185,129,0.4);
+      transition: all 0.2s;
+    }
+    .confirm-btn-glow:hover {
+      box-shadow: 0 6px 32px rgba(16,185,129,0.65);
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body class="flex h-screen overflow-hidden">
   <aside class="w-64 bg-[#030A06] border-r border-white/5 hidden md:flex flex-col z-20">
-    <div class="h-20 flex items-center px-8 border-b border-white/5">
-      <div class="h-8 w-8 rounded-lg bg-primary flex items-center justify-center mr-3 shadow-md"><i class="fas fa-shopping-bag text-white text-sm"></i></div>
+    <div class="h-20 flex items-center px-4 md:px-8 border-b border-white/5">
+      <img src="images/logo.png" alt="Bozorchi Logo" class="h-8 w-8 rounded-lg mr-3 shadow-md object-contain">
       <span class="text-xl font-bold tracking-tight text-white">BOZORCHI</span>
     </div>
     <div class="px-6 py-6 border-b border-white/5">
@@ -50,8 +73,8 @@
     <div class="p-4 border-t border-white/5"><button onclick="logout()" class="w-full flex items-center px-4 py-2 text-sm font-medium text-red-400 hover:bg-red-400/10 rounded-xl transition-colors"><i class="fas fa-sign-out-alt w-5 mr-2"></i> Tizimdan chiqish</button></div>
   </aside>
 
-  <main class="flex-1 flex flex-col h-screen relative bg-darkBg">
-    <header class="h-20 glass-card flex items-center justify-between px-8 sticky top-0 z-10">
+  <main class="flex-1 flex flex-col h-screen relative bg-darkBg min-w-0">
+    <header class="h-16 md:h-20 glass-card flex items-center justify-between px-4 md:px-8 sticky top-0 z-10 w-full">
       <div>
         <h1 class="text-2xl font-bold text-white tracking-tight">Qarzlar Daftari</h1>
         <p class="text-sm text-gray-400 font-medium">Mijozlar qarzlarini boshqarish</p>
@@ -60,11 +83,14 @@
         <button onclick="openAddDebtModal()" class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-xl hover:bg-secondary transition-all flex items-center shadow-md shadow-primary/30">
           <i class="fas fa-plus mr-2"></i> Qarz berish
         </button>
+        <button onclick="logout()" class="p-2 ml-2 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors rounded-full" title="Tizimdan chiqish">
+          <i class="fas fa-sign-out-alt text-lg"></i>
+        </button>
       </div>
     </header>
 
     <!-- Stats row -->
-    <div class="px-8 pt-6 grid grid-cols-3 gap-4">
+    <div class="px-4 md:px-8 pt-6 grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
       <div class="bg-darkCard rounded-2xl p-5 border border-white/5">
         <p class="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Jami Qarzlar</p>
         <h3 class="text-2xl font-bold text-white"><span id="stat-total">0</span> <span class="text-sm text-gray-500 font-normal">uzs</span></h3>
@@ -79,26 +105,57 @@
       </div>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-8 pt-4 pb-20">
-      <div class="bg-darkCard rounded-2xl p-6 border border-white/5">
-        <table class="w-full text-left border-collapse">
-          <thead><tr class="border-b border-white/5 text-sm text-gray-500 uppercase tracking-wider">
-            <th class="pb-4 font-semibold">Qarzdor</th>
-            <th class="pb-4 font-semibold">Telefon</th>
-            <th class="pb-4 font-semibold">Qarz Summasi</th>
-            <th class="pb-4 font-semibold">Muddat</th>
-            <th class="pb-4 font-semibold">Holati</th>
-            <th class="pb-4 text-right font-semibold">Amallar</th>
-          </tr></thead>
-          <tbody id="debtsTableBody" class="text-sm"><tr><td colspan="6" class="py-4 text-center text-gray-500">Yuklanmoqda...</td></tr></tbody>
-        </table>
+    <div class="flex-1 overflow-y-auto overflow-x-hidden w-full p-4 md:p-8 pt-4 pb-28 md:pb-20">
+      <div class="bg-darkCard rounded-2xl p-4 md:p-6 border border-white/5 w-full">
+        <div class="overflow-x-auto w-full">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead><tr class="border-b border-white/5 text-sm text-gray-500 uppercase tracking-wider">
+              <th class="pb-4 font-semibold">Qarzdor</th>
+              <th class="pb-4 font-semibold">Telefon</th>
+              <th class="pb-4 font-semibold">Qarz Summasi</th>
+              <th class="pb-4 font-semibold">Muddat</th>
+              <th class="pb-4 font-semibold">Holati</th>
+              <th class="pb-4 text-right font-semibold">Amallar</th>
+            </tr></thead>
+            <tbody id="debtsTableBody" class="text-sm"><tr><td colspan="6" class="py-4 text-center text-gray-500">Yuklanmoqda...</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </div>
+  
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#075940] rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-50 px-6 h-[72px]">
+    <div class="flex justify-between items-center h-full">
+      <a href="dashboard.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-home text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Asosiy</span>
+      </a>
+      <a href="debts.html" class="flex flex-col items-center gap-1 text-accent w-12">
+        <i class="fas fa-wallet text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Qarzlar</span>
+      </a>
+      <!-- Center Elevated Button -->
+      <div class="relative flex justify-center w-16 h-full">
+        <a href="sales.html" class="absolute -top-6 bg-accent w-16 h-16 rounded-full flex items-center justify-center text-[#075940] text-2xl shadow-xl shadow-accent/40 hover:scale-105 transition-transform z-50">
+          <i class="fas fa-paper-plane -ml-1"></i>
+        </a>
+      </div>
+      <a href="products.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-box-open text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Ombor</span>
+      </a>
+      <a href="payments.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-credit-card text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Kassa</span>
+      </a>
+    </div>
+  </nav>
+
   </main>
 
   <!-- Add Debt Modal -->
   <div id="addDebtModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-center items-center p-4">
-    <div class="bg-darkCard p-8 rounded-3xl border border-white/10 w-full max-w-md shadow-2xl">
+    <div class="bg-darkCard p-6 md:p-8 rounded-3xl border border-white/10 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-6">
         <div>
           <h2 class="text-xl font-bold text-white">Yangi Qarz Berish</h2>
@@ -117,6 +174,18 @@
           </select>
         </div>
 
+        <!-- Mijoz ilovasiz button -->
+        <button type="button" onclick="toggleNoAppMode()" class="text-sm text-primary underline text-left block w-full">Mijoz ilovasiz (QR tasdiqsiz)</button>
+
+        <!-- No App Section -->
+        <div id="noAppSection" class="hidden p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-3">
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1">Telefon raqami <span class="text-red-400">*</span></label>
+            <input type="text" id="noAppPhone" placeholder="+998901234567" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">Ushbu telefon raqam orqali to'g'ridan-to'g'ri qarz yoziladi. Mijozda ilova bo'lmagan taqdirda ishlating.</p>
+        </div>
+
         <div>
           <label class="block text-sm font-medium text-gray-400 mb-1">Qarz summasi (UZS) <span class="text-red-400">*</span></label>
           <input type="number" id="debtAmount" required min="1" placeholder="Masalan: 150000"
@@ -131,15 +200,85 @@
 
         <button type="submit" id="saveDebtBtn"
           class="w-full bg-primary text-white font-bold rounded-xl py-3.5 hover:bg-secondary transition-all shadow-md mt-2 flex items-center justify-center gap-2">
-          <i class="fas fa-save"></i> Saqlash
+          <i class="fas fa-qrcode"></i> QR Kod ko'rsatish
         </button>
       </form>
     </div>
   </div>
 
+  <!-- QR Code Confirmation Modal -->
+  <div id="qrConfirmModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-[60] flex justify-center items-center p-4">
+    <div class="bg-[#0D1F14] border border-primary/30 rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden">
+
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-primary/20 to-secondary/20 px-6 pt-6 pb-4 text-center border-b border-white/5">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/20 border border-primary/40 mb-3">
+          <i class="fas fa-qrcode text-primary text-xl"></i>
+        </div>
+        <h2 class="text-lg font-bold text-white">Mening QR Kodim</h2>
+        <p class="text-xs text-gray-400 mt-1">Do'konda skanerlash uchun ko'rsating</p>
+      </div>
+
+      <!-- Debt info -->
+      <div class="px-6 pt-4 pb-2">
+        <div class="bg-white/5 rounded-2xl p-4 space-y-2 text-sm">
+          <div class="flex justify-between">
+            <span class="text-gray-400">Mijoz:</span>
+            <span class="font-semibold text-white" id="qrCustomerName">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Qarz summasi:</span>
+            <span class="font-bold text-red-400" id="qrAmount">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Sana:</span>
+            <span class="text-gray-300" id="qrDate">—</span>
+          </div>
+          <div class="flex justify-between" id="qrDueDateRow">
+            <span class="text-gray-400">Muddat:</span>
+            <span class="text-yellow-400" id="qrDueDate">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="px-6 py-4">
+        <div id="qrCodeCanvas" class="flex justify-center"></div>
+      </div>
+
+      <!-- Steps -->
+      <div class="px-6 pb-4 space-y-2">
+        <div class="flex items-center text-xs text-gray-400">
+          <span class="qr-step-badge">1</span>
+          Haridorga bu ekranni ko'rsating
+        </div>
+        <div class="flex items-center text-xs text-gray-400">
+          <span class="qr-step-badge">2</span>
+          Haridor QR kodni o'zidan skaner qilsin
+        </div>
+        <div class="flex items-center text-xs text-gray-400">
+          <span class="qr-step-badge">3</span>
+          Yoki pastdagi tugmani bosib qo'lda saqlang
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="px-6 pb-6 space-y-3">
+        <button id="confirmSaveDebtBtn" onclick="confirmSaveDebt()"
+          class="confirm-btn-glow w-full bg-primary text-white font-bold rounded-2xl py-3.5 flex items-center justify-center gap-2 text-sm">
+          <i class="fas fa-check-circle"></i> Qarz yozildi — Saqlash
+        </button>
+        <button onclick="closeQrModal()"
+          class="w-full bg-white/5 hover:bg-white/10 text-gray-400 font-medium rounded-2xl py-3 text-sm transition-colors">
+          <i class="fas fa-arrow-left mr-2"></i> Orqaga
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Pay Debt Modal -->
   <div id="payDebtModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-center items-center p-4">
-    <div class="bg-darkCard p-8 rounded-3xl border border-white/10 w-full max-w-sm shadow-2xl">
+    <div class="bg-darkCard p-6 md:p-8 rounded-3xl border border-white/10 w-full max-w-sm shadow-2xl">
       <div class="flex justify-between items-center mb-6">
         <h2 class="text-xl font-bold text-white">Qarzni To'lash</h2>
         <button onclick="closePayDebtModal()" class="text-gray-500 hover:text-white"><i class="fas fa-times text-xl"></i></button>

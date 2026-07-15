@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savdo - Bozorchi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#10B981',
+            secondary: '#047857',
+            accent: '#A3E635',
+            darkBg: '#05150C',
+            darkCard: '#111827',
+            border: '#1F2937',
+            textMain: '#F9FAFB',
+            textMuted: '#9CA3AF'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #05150C; color: #F9FAFB; }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .nav-item.active { background: rgba(16, 185, 129, 0.1); color: #10B981; border-right: 3px solid #10B981; }
+    .nav-item:hover:not(.active) { background: rgba(255, 255, 255, 0.05); }
+    .micro-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .micro-hover:hover { transform: translateY(-3px); }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-[#030A06] border-r border-white/5 hidden md:flex flex-col z-20">
+    <div class="h-20 flex items-center px-4 md:px-8 border-b border-white/5">
+      <img src="images/logo.png" alt="Bozorchi Logo" class="h-8 w-8 rounded-lg mr-3 shadow-md object-contain">
+      <span class="text-xl font-bold tracking-tight text-white">BOZORCHI</span>
+    </div>
+    
+    <div class="px-6 py-6 border-b border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary shadow-sm border border-primary/30">U</div>
+        <div>
+          <p class="text-sm font-semibold text-white px-6 font-semibold">Foydalanuvchi</p>
+          <p class="text-xs text-gray-500 font-medium px-6 font-semibold">Boshqaruv</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-2">
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2" data-i18n="main_menu">Asosiy</p>
+      <a href="sales.html" class="nav-item active flex items-center px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-shopping-cart w-5 mr-3"></i> <span>Savdo</span></a>
+      <a href="dashboard.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-layer-group w-5 mr-3"></i> <span data-i18n="dashboard">Tahlil paneli</span></a>
+      <a href="products.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-box-open w-5 mr-3"></i> <span data-i18n="products">Mahsulotlar</span></a>
+      <a href="categories.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-tags w-5 mr-3"></i> <span data-i18n="categories">Kategoriyalar</span></a>
+      <a href="debts.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-wallet w-5 mr-3"></i> <span data-i18n="debts">Qarzlar</span></a>
+      <a href="customers.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-user-friends w-5 mr-3"></i> <span data-i18n="customers">Mijozlar</span></a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4" data-i18n="shop_menu">Do'kon</p>
+      <a href="staff.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-user-tie w-5 mr-3"></i> <span data-i18n="staff">Xodimlar</span></a>
+      <a href="blacklist.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-ban w-5 mr-3 text-red-400/80"></i> <span data-i18n="blacklist">Qora ro'yxat</span></a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4" data-i18n="reports_menu">Hisobotlar</p>
+      <a href="payments.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-receipt w-5 mr-3"></i> <span data-i18n="payments">To'lovlar</span></a>
+      <p class="px-5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 mt-4" data-i18n="settings_menu">Sozlamalar</p>
+      <a href="settings.html" class="nav-item flex items-center px-4 py-3 text-gray-400 rounded-xl font-medium text-sm transition-all duration-200"><i class="fas fa-cog w-5 mr-3"></i> <span data-i18n="system_settings">Tizim</span></a>
+    </nav>
+    
+    <div class="p-4 border-t border-white/5">
+      <button onclick="logout()" class="w-full flex items-center px-4 py-2 text-sm font-medium text-red-400 hover:bg-red-400/10 rounded-xl transition-colors">
+        <i class="fas fa-sign-out-alt w-5 mr-2"></i> <span data-i18n="logout">Tizimdan chiqish</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-screen relative bg-darkBg min-w-0">
+    <!-- Header -->
+    <header class="h-16 md:h-20 glass-card flex items-center justify-between px-4 md:px-8 sticky top-0 z-10 w-full">
+      <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight">Savdo Bo'limi</h1>
+        <p class="text-sm text-gray-400 font-medium">Yangi xaridlarni qabul qilish</p>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <button class="relative p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-white/5">
+          <i class="fas fa-bell text-lg"></i>
+          <span class="absolute top-1 right-1 h-2 w-2 bg-primary rounded-full"></span>
+        </button>
+        <button onclick="logout()" class="p-2 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors rounded-full" title="Tizimdan chiqish">
+          <i class="fas fa-sign-out-alt text-lg"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="flex-1 overflow-y-auto overflow-x-hidden w-full p-4 md:p-8 pb-28 md:pb-20">
+
+      <!-- Savdo (Quick POS) Section -->
+      <div class="bg-darkCard rounded-2xl p-4 md:p-6 border border-white/5 mb-8 relative overflow-hidden max-w-3xl mx-auto">
+        <div class="absolute top-0 right-0 p-8 opacity-5"><i class="fas fa-shopping-cart text-9xl text-primary"></i></div>
+        <h2 class="text-xl font-bold text-white mb-4 relative z-10"><i class="fas fa-shopping-cart text-primary mr-2"></i> Yangi Savdo</h2>
+        
+        <div id="saleFormSection" class="relative z-10">
+          <label class="block text-sm font-medium text-gray-400 mb-1">Savdo summasi (UZS) <span class="text-red-400">*</span></label>
+          <div class="flex flex-col sm:flex-row gap-4 items-end">
+            <div class="flex-1 w-full">
+              <input type="number" id="quickSaleAmount" placeholder="Masalan: 50000" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none placeholder-gray-600 text-lg font-bold">
+            </div>
+            <button onclick="generateSaleQr()" class="w-full sm:w-auto bg-primary text-white font-bold rounded-xl px-4 md:px-8 py-3.5 hover:bg-secondary transition-all shadow-md shadow-primary/20 flex items-center justify-center">
+              Keyingi <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-3 my-4">
+            <div class="flex-1 h-px bg-white/10"></div>
+            <span class="text-gray-500 text-xs">yoki</span>
+            <div class="flex-1 h-px bg-white/10"></div>
+          </div>
+
+          <!-- No-app section -->
+          <button type="button" onclick="toggleNoAppSale()" id="noAppSaleToggleBtn" class="w-full text-left flex items-center justify-between px-4 py-3 rounded-xl border border-orange-500/30 bg-orange-500/5 hover:bg-orange-500/10 transition-all">
+            <span class="text-orange-400 font-medium text-sm"><i class="fas fa-mobile-alt mr-2"></i>Mijoz ilovasiz (telefon raqam orqali)</span>
+            <i id="noAppSaleChevron" class="fas fa-chevron-down text-orange-400/50 transition-transform"></i>
+          </button>
+
+          <div id="noAppSaleSection" class="hidden mt-3 p-4 rounded-xl border border-orange-500/20 bg-orange-500/5 space-y-3">
+            <div>
+              <label class="block text-sm font-medium text-gray-400 mb-1">Mijoz telefon raqami <span class="text-red-400">*</span></label>
+              <input type="text" id="noAppSalePhone" placeholder="+998901234567" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-orange-400 focus:outline-none">
+            </div>
+            <div id="noAppSaleError" class="hidden text-red-400 text-xs bg-red-400/10 border border-red-400/20 p-3 rounded-xl"></div>
+            <button onclick="doDirectSale()" id="noAppSaleBtn" class="w-full bg-orange-500 text-white font-bold rounded-xl py-3 hover:bg-orange-600 transition-all shadow-md flex items-center justify-center gap-2">
+              <i class="fas fa-check-circle"></i> Savdoni amalga oshirish
+            </button>
+          </div>
+        </div>
+
+        <div id="saleQrSection" class="hidden relative z-10 mt-6 pt-6 border-t border-white/5 flex flex-col items-center">
+          <p class="text-white font-medium mb-1">QR kod tayyor</p>
+          <p class="text-gray-400 text-sm mb-4">Xaridor o'z telefonidan skaner qilsin</p>
+          
+          <div class="bg-white p-3 rounded-2xl mb-4 shadow-xl" style="border: 4px solid #10B981">
+            <div id="saleQrCodeCanvas"></div>
+          </div>
+          
+          <button onclick="resetSaleForm()" class="text-sm font-medium text-gray-500 hover:text-white transition-colors bg-white/5 px-6 py-2 rounded-lg">
+            <i class="fas fa-times mr-1"></i> Bekor qilish
+          </button>
+        </div>
+      </div>
+      
+    </div>
+  
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#075940] rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-50 px-6 h-[72px]">
+    <div class="flex justify-between items-center h-full">
+      <a href="dashboard.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-home text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Asosiy</span>
+      </a>
+      <a href="debts.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-wallet text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Qarzlar</span>
+      </a>
+      <!-- Center Elevated Button -->
+      <div class="relative flex justify-center w-16 h-full">
+        <a href="sales.html" class="absolute -top-6 bg-accent w-16 h-16 rounded-full flex items-center justify-center text-[#075940] text-2xl shadow-xl shadow-accent/40 hover:scale-105 transition-transform z-50">
+          <i class="fas fa-paper-plane -ml-1"></i>
+        </a>
+      </div>
+      <a href="products.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-box-open text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Ombor</span>
+      </a>
+      <a href="payments.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-credit-card text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Kassa</span>
+      </a>
+    </div>
+  </nav>
+
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if(!user.token) window.location.href = 'login.html';
+
+    const logout = () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', refreshUserProfile);
+
+    let _noAppSaleOpen = false;
+    function toggleNoAppSale() {
+      _noAppSaleOpen = !_noAppSaleOpen;
+      const section = document.getElementById('noAppSaleSection');
+      const chevron = document.getElementById('noAppSaleChevron');
+      if (_noAppSaleOpen) {
+        section.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        section.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function generateSaleQr() {
+      const amountInput = document.getElementById('quickSaleAmount');
+      const amount = Number(amountInput.value);
+      if (!amount || amount <= 0) {
+        alert('Iltimos, summa kiriting!');
+        amountInput.focus();
+        return;
+      }
+      const cu = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!cu.shopId) {
+        alert('Do\'kon ma\'lumoti topilmadi. Sahifani qayta yuklab ko\'ring.');
+        return;
+      }
+      const shopId = cu.shopId;
+      const shopName = cu.shopName || ((cu.firstName || 'Do\'kon') + ' do\'koni');
+      const qrPayload = JSON.stringify({ action: 'sale', shopId, shopName, amount });
+      const canvas = document.getElementById('saleQrCodeCanvas');
+      canvas.innerHTML = '';
+      new QRCode(canvas, {
+        text: qrPayload, width: 220, height: 220,
+        colorDark: '#052910', colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      document.getElementById('saleFormSection').classList.add('hidden');
+      document.getElementById('saleQrSection').classList.remove('hidden');
+      document.getElementById('saleQrSection').classList.add('flex');
+    }
+
+    function resetSaleForm() {
+      document.getElementById('quickSaleAmount').value = '';
+      document.getElementById('noAppSalePhone').value = '';
+      document.getElementById('saleQrSection').classList.add('hidden');
+      document.getElementById('saleQrSection').classList.remove('flex');
+      document.getElementById('saleFormSection').classList.remove('hidden');
+      if (_noAppSaleOpen) toggleNoAppSale();
+    }
+
+    async function doDirectSale() {
+      const phone = document.getElementById('noAppSalePhone').value.trim();
+      const amount = Number(document.getElementById('quickSaleAmount').value);
+      const errorBox = document.getElementById('noAppSaleError');
+      const btn = document.getElementById('noAppSaleBtn');
+      errorBox.classList.add('hidden');
+
+      if (!amount || amount <= 0) {
+        errorBox.textContent = 'Avval savdo summasini kiriting!';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!phone) {
+        errorBox.textContent = 'Iltimos, telefon raqamini kiriting!';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Saqlanmoqda...';
+
+      // 1. Mijozni topish yoki yaratish
+      let customerId = null;
+      const findRes = await fetch('/api/v1/customers/by-phone/' + encodeURIComponent(phone), {
+        headers: { 'Authorization': 'Bearer ' + user.token }
+      });
+      const findData = await findRes.json();
+      if (findData.success) {
+        customerId = findData.data.id;
+      } else {
+        const createRes = await fetch('/api/v1/customers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + user.token },
+          body: JSON.stringify({ firstName: 'Mijoz', phone })
+        });
+        const createData = await createRes.json();
+        if (createData.success) {
+          customerId = createData.data.id;
+        } else {
+          errorBox.textContent = 'Mijozni yaratishda xatolik: ' + (createData.message || '');
+          errorBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-check-circle"></i> Savdoni amalga oshirish';
+          return;
+        }
+      }
+
+      // 2. To'lovni saqlash
+      const payRes = await fetch('/api/v1/payments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + user.token },
+        body: JSON.stringify({ customerId, amount, paymentType: 'CASH', transactions: [] })
+      });
+      const payData = await payRes.json();
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> Savdoni amalga oshirish';
+
+      if (payData.success) {
+        alert('Savdo muvaffaqiyatli amalga oshirildi!');
+        resetSaleForm();
+      } else {
+        errorBox.textContent = 'Xatolik: ' + (payData.message || 'Savdoni saqlashda muammo');
+        errorBox.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
+
+

@@ -1,5 +1,6 @@
 const prisma = require('../config/db');
 const { createProductSchema } = require('../validators/productValidator');
+const path = require('path');
 
 const createProduct = async (req, res, next) => {
   try {
@@ -14,7 +15,6 @@ const createProduct = async (req, res, next) => {
         shop = await prisma.shop.create({
           data: { name: `${req.user.firstName} do'koni`, ownerId: req.user.id }
         });
-        // Save shopId back to the user for future requests
         await prisma.user.update({ where: { id: req.user.id }, data: { shopId: shop.id } });
       }
       shopId = shop.id;
@@ -23,7 +23,6 @@ const createProduct = async (req, res, next) => {
     const { stock, categoryId: rawCategoryId, ...productData } = req.body;
 
     let categoryId = rawCategoryId;
-    // If no categoryId or it's the old hardcoded placeholder "1", use/create default
     if (!categoryId || categoryId === 1) {
       let defaultCat = await prisma.category.findFirst({ where: { shopId, name: 'Umumiy' } });
       if (!defaultCat) {
@@ -31,7 +30,6 @@ const createProduct = async (req, res, next) => {
       }
       categoryId = defaultCat.id;
     } else {
-      // Verify this category actually belongs to this shop
       const cat = await prisma.category.findFirst({ where: { id: categoryId, shopId } });
       if (!cat) {
         let defaultCat = await prisma.category.findFirst({ where: { shopId, name: 'Umumiy' } });
@@ -52,7 +50,26 @@ const createProduct = async (req, res, next) => {
       });
     }
 
-    res.status(201).json({ success: true, data: product });
+    // Handle uploaded image file
+    if (req.file) {
+      const imageUrl = `/uploads/${req.file.filename}`;
+      await prisma.productImage.create({
+        data: { url: imageUrl, productId: product.id }
+      });
+    }
+
+    // Return product with images
+    const fullProduct = await prisma.product.findUnique({
+      where: { id: product.id },
+      include: { images: true, category: true, inventory: true }
+    });
+
+    const result = {
+      ...fullProduct,
+      stock: fullProduct.inventory.reduce((sum, inv) => sum + inv.quantity, 0)
+    };
+
+    res.status(201).json({ success: true, data: result });
   } catch (error) {
     next(error);
   }
@@ -68,13 +85,86 @@ const getProducts = async (req, res, next) => {
 
     const products = await prisma.product.findMany({
       where: query,
-      include: { category: true }
+      include: { category: true, inventory: true, images: true }
     });
 
-    res.json({ success: true, count: products.length, data: products });
+    const data = products.map(p => ({
+      ...p,
+      stock: p.inventory.reduce((sum, inv) => sum + inv.quantity, 0)
+    }));
+
+    res.json({ success: true, count: data.length, data });
   } catch (error) {
     next(error);
   }
 };
 
-module.exports = { createProduct, getProducts };
+const deleteProduct = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const shopId = req.user.shopId;
+
+    const product = await prisma.product.findFirst({ where: { id: parseInt(id), shopId } });
+    if (!product) {
+      return res.status(404).json({ success: false, message: 'Mahsulot topilmadi' });
+    }
+
+    // Delete related records first
+    await prisma.productImage.deleteMany({ where: { productId: parseInt(id) } });
+    await prisma.inventory.deleteMany({ where: { productId: parseInt(id) } });
+    await prisma.product.delete({ where: { id: parseInt(id) } });
+
+    res.json({ success: true, message: "Mahsulot o'chirildi" });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const updateProduct = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const shopId = req.user.shopId;
+
+    const product = await prisma.product.findFirst({ where: { id: parseInt(id), shopId } });
+    if (!product) {
+      return res.status(404).json({ success: false, message: 'Mahsulot topilmadi' });
+    }
+
+    const { stock, ...updateData } = req.body;
+
+    const updated = await prisma.product.update({
+      where: { id: parseInt(id) },
+      data: updateData
+    });
+
+    if (stock !== undefined) {
+      const existingInv = await prisma.inventory.findFirst({ where: { productId: parseInt(id), shopId } });
+      if (existingInv) {
+        await prisma.inventory.update({ where: { id: existingInv.id }, data: { quantity: parseInt(stock) } });
+      } else {
+        await prisma.inventory.create({ data: { shopId, productId: parseInt(id), quantity: parseInt(stock) } });
+      }
+    }
+
+    if (req.file) {
+      const imageUrl = `/uploads/${req.file.filename}`;
+      await prisma.productImage.create({ data: { url: imageUrl, productId: parseInt(id) } });
+    }
+
+    const fullProduct = await prisma.product.findUnique({
+      where: { id: parseInt(id) },
+      include: { images: true, category: true, inventory: true }
+    });
+
+    const result = {
+      ...fullProduct,
+      stock: fullProduct.inventory.reduce((sum, inv) => sum + inv.quantity, 0)
+    };
+
+    res.json({ success: true, data: result });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { createProduct, getProducts, deleteProduct, updateProduct };

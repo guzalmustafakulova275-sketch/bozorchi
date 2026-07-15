@@ -19,7 +19,7 @@ function switchTab(roleType) {
     shopFields.classList.remove('hidden');
     shopNameInput.required = true;
   } else {
-    currentRole = 'CUSTOMER';
+    currentRole = 'BUYER';
     tabCustomer.classList.replace('tab-inactive', 'tab-active');
     tabSeller.classList.replace('tab-active', 'tab-inactive');
     

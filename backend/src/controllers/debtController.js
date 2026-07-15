@@ -91,4 +91,36 @@ const payDebt = async (req, res, next) => {
   }
 };
 
-module.exports = { createDebt, getDebts, payDebt };
+const confirmDebtFromQr = async (req, res, next) => {
+  try {
+    const { shopId, customerId, amount, dueDate } = req.body;
+    
+    const customer = await prisma.customer.findUnique({ where: { id: customerId } });
+    if (!customer) {
+      return res.status(404).json({ success: false, message: 'Mijoz topilmadi' });
+    }
+    
+    if (customer.userId !== req.user.id) {
+      return res.status(403).json({ success: false, message: 'Siz bu qarzni tasdiqlay olmaysiz' });
+    }
+
+    if (customer.shopId !== shopId) {
+      return res.status(400).json({ success: false, message: 'Do\'kon mos kelmadi' });
+    }
+
+    const debt = await prisma.debt.create({
+      data: {
+        shopId,
+        customerId,
+        amount: parseFloat(amount),
+        dueDate: dueDate ? new Date(dueDate) : undefined
+      }
+    });
+
+    res.status(201).json({ success: true, data: debt });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { createDebt, getDebts, payDebt, confirmDebtFromQr };

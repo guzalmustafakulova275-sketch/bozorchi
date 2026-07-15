@@ -19,8 +19,11 @@
     <div class="flex items-center gap-3">
       <a href="buyer-dashboard.html" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400"><i class="fas fa-arrow-left"></i></a>
       <h1 class="text-white font-bold text-lg">Zametka</h1>
-    </div>
-  </header>
+      <button onclick="logout()" class="p-2 ml-2 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors rounded-full" title="Tizimdan chiqish">
+          <i class="fas fa-sign-out-alt text-lg"></i>
+        </button>
+      </div>
+    </header>
 
   <main class="flex-1 p-4 max-w-lg mx-auto w-full">
     <form class="flex gap-2 mb-6" onsubmit="event.preventDefault(); alert('Qo\\'shildi');">
@@ -42,6 +45,35 @@
         <span class="text-white font-medium strike">Go'sht 2 kg</span>
       </label>
     </div>
+  
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#075940] rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-50 px-6 h-[72px]">
+    <div class="flex justify-between items-center h-full">
+      <a href="dashboard.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-home text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Asosiy</span>
+      </a>
+      <a href="debts.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-wallet text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Qarzlar</span>
+      </a>
+      <!-- Center Elevated Button -->
+      <div class="relative flex justify-center w-16 h-full">
+        <a href="sales.html" class="absolute -top-6 bg-accent w-16 h-16 rounded-full flex items-center justify-center text-[#075940] text-2xl shadow-xl shadow-accent/40 hover:scale-105 transition-transform z-50">
+          <i class="fas fa-paper-plane -ml-1"></i>
+        </a>
+      </div>
+      <a href="products.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-box-open text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Ombor</span>
+      </a>
+      <a href="payments.html" class="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors w-12">
+        <i class="fas fa-credit-card text-2xl"></i>
+        <span class="text-[11px] font-semibold tracking-wide">Kassa</span>
+      </a>
+    </div>
+  </nav>
+
   </main>
 </body>
 </html>

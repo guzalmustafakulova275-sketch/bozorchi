@@ -1,9 +1,9 @@
-if (!getToken()) window.location.href = 'login.html';
+if (!getToken()) window.location.href = 'index.html';
 
 const logout = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
-  window.location.href = 'login.html';
+  window.location.href = 'index.html';
 };
 
 const user = JSON.parse(localStorage.getItem('user') || '{}');

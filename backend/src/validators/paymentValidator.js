@@ -10,7 +10,7 @@ const createPaymentSchema = Joi.object({
       quantity: Joi.number().min(1).required(),
       price: Joi.number().min(0).required()
     })
-  ).required()
+  ).optional().default([])
 });
 
 module.exports = { createPaymentSchema };

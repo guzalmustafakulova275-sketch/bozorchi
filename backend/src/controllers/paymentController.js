@@ -3,13 +3,13 @@ const { createPaymentSchema } = require('../validators/paymentValidator');
 
 const createPayment = async (req, res, next) => {
   try {
-    const { error } = createPaymentSchema.validate(req.body);
+    const { error, value } = createPaymentSchema.validate(req.body);
     if (error) return res.status(400).json({ success: false, message: error.details[0].message });
 
     const shopId = req.user.shopId;
     if (!shopId) return res.status(400).json({ success: false, message: 'User does not belong to any shop' });
 
-    const { customerId, amount, paymentType, transactions } = req.body;
+    const { customerId, amount, paymentType, transactions } = value;
 
     const result = await prisma.$transaction(async (prisma) => {
       const payment = await prisma.payment.create({
@@ -60,4 +60,50 @@ const getPayments = async (req, res, next) => {
   }
 };
 
-module.exports = { createPayment, getPayments };
+const confirmSaleFromQr = async (req, res, next) => {
+  try {
+    const { shopId, amount } = req.body;
+    if (!shopId || !amount) {
+      return res.status(400).json({ success: false, message: 'shopId va amount talab qilinadi' });
+    }
+
+    const shopIdNum = parseInt(shopId);
+
+    let customer = await prisma.customer.findFirst({ where: { shopId: shopIdNum, userId: req.user.id } });
+
+    if (!customer) {
+      const byPhone = await prisma.customer.findFirst({ where: { shopId: shopIdNum, phone: req.user.phone } });
+      if (byPhone) {
+        customer = await prisma.customer.update({ where: { id: byPhone.id }, data: { userId: req.user.id } });
+      }
+    }
+
+    if (!customer) {
+      customer = await prisma.customer.create({
+        data: {
+          shopId: shopIdNum,
+          userId: req.user.id,
+          firstName: req.user.firstName,
+          lastName: req.user.lastName,
+          phone: req.user.phone
+        }
+      });
+    }
+
+    const payment = await prisma.payment.create({
+      data: {
+        shopId: shopIdNum,
+        customerId: customer.id,
+        amount: parseFloat(amount),
+        paymentType: 'CASH',
+        status: 'SUCCESS'
+      }
+    });
+
+    res.status(201).json({ success: true, data: payment });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { createPayment, getPayments, confirmSaleFromQr };
